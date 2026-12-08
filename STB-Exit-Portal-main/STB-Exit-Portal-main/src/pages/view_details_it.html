@@ -1,0 +1,590 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/src/images/logo.png" type="image/x-icon">
+    <title>Staff Clearance Page</title>
+    <link rel="stylesheet" href="/dist/css/output.css">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            lucide.createIcons();
+        });
+    </script>
+</head>
+
+<body class="font-InstrumentSans bg-green-50 h-screen">
+
+    <button data-drawer-target="sidebar_btn" data-drawer-toggle="sidebar_btn" aria-controls="sidebar_btn" type="button"
+        class="inline-flex items-center px-8 py-4 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200">
+        <span class="sr-only">Open sidebar</span>
+        <svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg">
+            <path clip-rule="evenodd" fill-rule="evenodd"
+                d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z">
+            </path>
+        </svg>
+    </button>
+
+    <aside id="sidebar_btn"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:!translate-x-0"
+        aria-label="Sidebar">
+        <div class="h-full px-3 py-4 overflow-y-auto sidebar_cover flex flex-col justify-between">
+
+            <!-- TOP SECTION -->
+            <div class="top-nav">
+                <div class="flex flex-col mb-8">
+                    <a href="dashboard.html" class="flex items-center mb-4">
+                        <img src="../images/logo_white.png" class="h-24 sm:h-24" alt="Suntrust Bank Logo" />
+                    </a>
+                </div>
+
+
+                <ul class="space-y-2 font-medium text-sm">
+                    <li>
+                        <a href="dashboard.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-green-800  hover:text-gray-100 group">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition group-hover:text-gray-100">
+                                <path
+                                    d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" />
+                                <path
+                                    d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" />
+                            </svg>
+
+                            <span class="ms-3">Dashboard</span>
+                        </a>
+                    </li>
+
+
+
+
+                    <li>
+                        <a href="myrequests.html"
+                            class="text-white text-sm font-semibold rounded-md bg-gradient-to-br from-green-700 to-green-800 flex items-center w-full p-2.5 shadow-md transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-5 h-5 text-white transition duration-75">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                            </svg>
+
+                            <span class="flex-1 ms-3 whitespace-nowrap">Requests</span>
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="notifications.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-green-800  hover:text-gray-100 group">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition group-hover:text-gray-100">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5" />
+                            </svg>
+
+                            <span class="flex-1 ms-3 whitespace-nowrap">Notifications</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+
+
+            <!-- BOTTOM SECTION -->
+            <div class="space-y-2 font-medium text-sm">
+
+                <ul class="space-y-2 font-medium text-sm">
+                    <li>
+                        <a href="login.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-red-100  group">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition duration-75 group-hover:text-red-900">
+                                <path fill-rule="evenodd"
+                                    d="M7.5 3.75A1.5 1.5 0 0 0 6 5.25v13.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5V15a.75.75 0 0 1 1.5 0v3.75a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V5.25a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3V9A.75.75 0 0 1 15 9V5.25a1.5 1.5 0 0 0-1.5-1.5h-6Zm5.03 4.72a.75.75 0 0 1 0 1.06l-1.72 1.72h10.94a.75.75 0 0 1 0 1.5H10.81l1.72 1.72a.75.75 0 1 1-1.06 1.06l-3-3a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 0Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+
+                            <span class="flex-1 ms-3 whitespace-nowrap">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </aside>
+
+
+    <div class="lg:ml-64 bg-green-50 gap-4">
+
+        <!-- Right Side Header Panel -->
+        <header class="px-8 py-4 flex items-center justify-between bg-green-50 border-b border-gray-200">
+
+            <!-- Left Side: Greeting -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                        <path
+                            d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
+                        <path fill-rule="evenodd"
+                            d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
+                            clip-rule="evenodd" />
+                    </svg>
+
+                    <h1 class="text-md font-semibold text-gray-900">
+                        Tuesday, 22 April, 2025.
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Right Side: Controls -->
+            <div class="flex items-center gap-6">
+
+                <!-- Pending Actions -->
+                <a href="myrequests.html" class="cursor-pointer">
+                    <div
+                        class="flex items-center gap-2 bg-red-100 text-red-700 border border-red-400 text-xs font-medium px-3 py-1.5 rounded-2xl ">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                        </svg>
+
+                        <label class="font-medium cursor-pointer">3 Pending Actions</label>
+                    </div>
+                </a>
+
+            </div>
+        </header>
+
+        <!-- Back Button Header -->
+        <div class="p-8 mb-12">
+
+            <!-- Back s -->
+            <div class="rounded-lg mb-4">
+                <a href="myrequests.html" class="">
+                    <div class="flex items-center text-gray-900 gap-4 text-md font-medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M6.75 15.75 3 12m0 0 3.75-3.75M3 12h18" />
+                        </svg>
+                        Back to My Requests
+                    </div>
+                </a>
+            </div>
+
+            <!-- Page Header  -->
+            <div class="mb-8">
+                <div class="flex flex-wrap md:flex-wrap justify-between">
+                    <div class="flex flex-col items-start">
+                        <h1 class="text-2xl font-semibold text-gray-900">Enoobong James Májẹ́kódùnmí</h1>
+                        <div class="flex flex-wrap items-center justify-start gap-2 mb-2 text-md">
+                            <p class="" id="doc-name-1">enoobong.george@suntrustng.com</p>
+                            <div class="bg-gray-500 rounded-full w-1.5 h-1.5" id="doc-type-1"></div>
+                            <p class="" id="doc-type-1">Assistant Banking Officer</p>
+                        </div>
+
+                        <div
+                            class="flex items-center justify-center gap-2 mt-1 px-2 py-1 rounded-full text-xs font-medium w-fit bg-yellow-300 border border-red-500 text-orange-700 mb-4">
+                            <label class="text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg>
+
+                            </label>
+                            <span>Pending</span>
+                        </div>
+                    </div>
+
+                    <!-- Set Staff Status -->
+                    <div class="flex items-start gap-2">
+
+                        <button id="dropdownDefaultButton" data-dropdown-toggle="dropdown"
+                            class="text-white text-sm font-semibold rounded-md bg-gradient-to-br from-green-600 to-green-800 flex items-center w-fudll p-3 py-2 shadow-md gap-2"
+                            type="button">
+                            Set Staff Status
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor" class="w-6 h-6 ms-1.5 -me-0.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                            </svg>
+
+                        </button>
+
+                        <!-- Dropdown menu -->
+                        <div id="dropdown"
+                            class="z-10 hidden bg-white border border-default-medium rounded-md shadow-lg w-fit">
+                            <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdownDefaultButton">
+                                <li>
+                                    <a href="#" data-modal-target="mark_as_cleared" data-modal-toggle="mark_as_cleared"
+                                        class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-heading rounded">
+                                        Mark as Cleared
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#" data-modal-target="mark_as_not_cleared"
+                                        data-modal-toggle="mark_as_not_cleared"
+                                        class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-heading rounded">
+                                        Mark as Not Cleared
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#" data-modal-target="requires_hr" data-modal-toggle="requires_hr"
+                                        class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-heading rounded">
+                                        Requires HR Attention
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- Body Content -->
+            <div class="grid grid-cols-12 gap-8">
+
+                <!-- Form for New Exit -->
+                <div class="lg:col-span-7 md:col-span-12 col-span-full">
+                    <div class="flex flex-col w-full gap-6">
+
+                        <!-- CHECKLISTS Information -->
+                        <div class="flex flex-col bg-white rounded-xl">
+                            <div class="px-4 py-4 bg-gray-200 rounded-t-xl font-bold">
+                                CHECKLISTS
+                            </div>
+
+                            <div class="p-4 flex flex-col gap-8">
+                                <div class="flex gap-4">
+                                    <div class="flex items-center h-5">
+                                        <input id="helper-checkbox" aria-describedby="helper-checkbox-text"
+                                            type="checkbox" value=""
+                                            class="w-4 h-4 border border-default-medium rounded-md bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                                    </div>
+                                    <div class="flex flex-col select-none">
+                                        <label class="font-semibold text-md mb-2">System access revocation
+                                            confirmation</label>
+                                        <p id="helper-checkbox-text" class="text-sm font-normal">
+                                            Ensure all digital access including Core Banking System, Email, VPN,
+                                            Intranet, and any trading platforms have been fully revoked.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-4">
+                                    <div class="flex items-center h-5">
+                                        <input id="helper-checkbox" aria-describedby="helper-checkbox-text"
+                                            type="checkbox" value=""
+                                            class="w-4 h-4 border border-default-medium rounded-md bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                                    </div>
+                                    <div class="flex flex-col select-none">
+                                        <label class="font-semibold text-md mb-2">Devices returned</label>
+                                        <p id="helper-checkbox-text" class="text-sm font-normal">
+                                            Confirm that all company-issued devices such as laptops, mobile phones,
+                                            hardware tokens, tablets, and USB drives have been physically returned.
+                                        </p>
+                                    </div>
+                                </div>
+
+
+                                <div class="flex gap-4">
+                                    <div class="flex items-center h-5">
+                                        <input id="helper-checkbox" aria-describedby="helper-checkbox-text"
+                                            type="checkbox" value=""
+                                            class="w-4 h-4 border border-default-medium rounded-md bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                                    </div>
+                                    <div class="flex flex-col select-none">
+                                        <label class="font-semibold text-md mb-2">Data wipe / device reset
+                                            confirmation</label>
+                                        <p id="helper-checkbox-text" class="text-sm font-normal">
+                                            Verify that all returned devices have been securely wiped or factory reset
+                                            to remove sensitive bank data and customer information.
+                                        </p>
+                                    </div>
+                                </div>
+
+
+                                <div class="flex gap-4">
+                                    <div class="flex items-center h-5">
+                                        <input id="helper-checkbox" aria-describedby="helper-checkbox-text"
+                                            type="checkbox" value=""
+                                            class="w-4 h-4 border border-default-medium rounded-md bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+                                    </div>
+                                    <div class="flex flex-col select-none">
+                                        <label class="font-semibold text-md mb-2">Password & account handover
+                                            completed</label>
+                                        <p id="helper-checkbox-text" class="text-sm font-normal">
+                                            Confirm that all passwords, system credentials, and shared account details
+                                            have been changed or properly handed over to the relevant team.
+                                        </p>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                        <!-- CHECKLISTS Information -->
+                        <div class="flex flex-col bg-white rounded-xl">
+                            <div class="px-4 py-4 bg-gray-200 rounded-t-xl font-bold">
+                                YOUR MESSAGE
+                            </div>
+
+                            <div class="p-4 flex flex-col gap-2">
+                                <textarea id="message" rows="6"
+                                    class="bg-white border border-gray-200 text-sm rounded-xl focus:ring-brand focus:border-brand block w-full p-4 shadow-xs placeholder:text-body"
+                                    placeholder="Write your thoughts here..."></textarea>
+
+                                <label for="message" class="block mb-2.5 text-sm font-medium text-gray-500">Max
+                                    (0/5000)</label>
+                            </div>
+                        </div>
+
+                        <!-- DOCUMENTS Information -->
+                        <div class="flex flex-col bg-white rounded-xl">
+                            <div class="px-4 py-4 bg-gray-200 rounded-t-xl font-bold">
+                                UPLOAD DOCUMENTS
+                            </div>
+
+                            <div class="p-4 flex flex-col gap-2">
+                                <div class="flex items-start sm:items-center p-4 mb-4 text-sm rounded-xl bg-blue-100 border border-blue-300"
+                                    role="alert">
+                                    <svg class="w-4 h-4 me-2 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                        viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                    </svg>
+                                    <p class="font-medium">Upload any relevant documents such as clearance forms, exit
+                                        interview notes, or
+                                        proofs to support your clearance process.</p>
+                                </div>
+
+                                <label for="dropzone-files"
+                                    class="flex flex-col items-center justify-center w-full h-64 bg-neutral-secondary-medium border border-dashed border-default-strong rounded-base cursor-pointer hover:bg-neutral-tertiary-medium transition-colors">
+
+                                    <div class="flex flex-col items-center justify-center text-body pt-5 pb-6">
+                                        <svg class="w-8 h-8 mb-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M15 17h3a3 3 0 0 0 0-6h-.025a5.56 5.56 0 0 0 .025-.5A5.5 5.5 0 0 0 7.207 9.021C7.137 9.017 7.071 9 7 9a4 4 0 1 0 0 8h2.167M12 19v-9m0 0-2 2m2-2 2 2" />
+                                        </svg>
+                                        <p class="mb-2 text-sm"><span class="font-semibold text-heading">Click to
+                                                upload</span> or drag and drop</p>
+                                        <p class="text-xs text-body">
+                                            Multiple files supported • PDF, DOCX, PNG, JPG, SVG (Max 10MB each)
+                                        </p>
+                                    </div>
+
+                                    <!-- Multiple File Input -->
+                                    <input id="dropzone-files" type="file" multiple class="hidden"
+                                        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.svg" />
+                                </label>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="flex items-center justify-center p-4 md:p-5 border-t border-gray-200 rounded-b">
+
+                        <button data-modal-target="confirm_request" data-modal-toggle="confirm_request"
+                            class="text-white text-sm font-semibold rounded-md bg-gradient-to-br from-green-600 to-green-800 flex items-center w-fit py-2.5 px-5 shadow-md">
+                            Submit Clearance
+                        </button>
+
+                        <button type="button"
+                            class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-300 hover:bg-gray-100 hover:text-gray-800">
+                            Reset
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- Side Panel -->
+                <div class="lg:col-span-5 md:col-span-12 col-span-full">
+
+                    <div class="flex flex-col w-full gap-6">
+
+                        <!-- STAFF Information -->
+                        <div class="flex flex-col bg-white rounded-xl">
+                            <div class="px-4 py-4 bg-gray-200 rounded-t-xl font-bold">
+                                STAFF INFORMATION
+                            </div>
+
+                            <div class="p-4">
+                                <div class="grid grid-cols-2 md:grid-cols-2 gap-6">
+                                    <div class="flex flex-col">
+                                        <p class="text-sm text-gray-500 font-medium">Staff ID</p>
+                                        <p class="font-bold text-md">ST-419</p>
+                                    </div>
+
+                                    <div class="flex flex-col">
+                                        <p class="text-sm text-gray-500 font-medium">Department</p>
+                                        <p class="font-bold text-md">Customer Service</p>
+                                    </div>
+
+                                    <div class="flex flex-col">
+                                        <p class="text-sm text-gray-500 font-medium">Branch</p>
+                                        <p class="font-bold text-md">Victoria Island</p>
+                                    </div>
+
+                                    <div class="flex flex-col">
+                                        <p class="text-sm text-gray-500 font-medium">Position</p>
+                                        <p class="font-bold text-md">UI/UX Designer</p>
+                                    </div>
+
+                                    <div class="flex flex-col">
+                                        <p class="text-sm text-gray-500 font-medium">Date of Hire</p>
+                                        <p class="font-bold text-md">08 Sep 2021</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <!-- EXIT Information -->
+                        <div class="flex flex-col bg-white rounded-b-xl">
+                            <div class="px-4 py-4 bg-gray-200 rounded-t-xl font-bold">
+                                EXIT INFORMATION
+                            </div>
+
+                            <div class="p-4">
+                                <div class="grid grid-cols-2 md:grid-cols-2 gap-6">
+                                    <div class="flex flex-col">
+                                        <p class="text-sm text-gray-500 font-medium">Exit Type</p>
+                                        <p class="font-bold text-md">Resigned</p>
+                                    </div>
+
+                                    <div class="flex flex-col">
+                                        <p class="text-sm text-gray-500 font-medium">Exit Reason</p>
+                                        <p class="font-bold text-md">Career Growth Opportunity</p>
+                                    </div>
+
+                                    <div class="flex flex-col">
+                                        <p class="text-sm text-gray-500 font-medium">Notice Period</p>
+                                        <p class="font-bold text-md">Not Served</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        
+        <!-- Confirm creating a new Request Modal -->
+        <div id="confirm_request" tabindex="-1"
+            class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full animate-zoomIn">
+            <div class="relative w-full max-w-2xl max-h-full p-4" style="z-index: 70;" tabindex="-1"
+                aria-labelledby="confirm_request">
+                <div class="relative bg-white rounded-lg shadow">
+
+                    <!-- Modal Header  -->
+                    <div
+                        class="flex items-center justify-between p-4 text-white bg-green-700 border-b border-gray-200 rounded-t md:p-5">
+                        <div class="flex flex-col">
+                            <label class="font-semibold text-md">Confirm Clearance</label>
+                            <p class="text-xs">Confirm your data provided</p>
+                        </div>
+
+                        <button type="button"
+                            class="absolute top-3 end-2.5 text-white bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
+                            data-modal-hide="confirm_request">
+                            <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 14 14">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                            </svg>
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                    </div>
+
+
+                    <div class="p-4 text-center md:p-5">
+                        <div class="flex items-center justify-center mb-8">
+                            <label class="text-sm font-normal text-gray-800 max-w-md">
+                                Are you sure you want to confirm this clearance? You will have to contact our customer
+                                support to make any changes later.
+                            </label>
+                        </div>
+
+
+                        <div class="flex items-center justify-center">
+                            <button data-modal-target="confirm_request" data-modal-toggle="confirm_request"
+                                class="text-white text-sm font-semibold rounded-md bg-gradient-to-br from-green-600 to-green-800 flex items-center w-fit py-2.5 px-5 shadow-md">
+                                Submit
+                            </button>
+
+                            <button data-modal-hide="confirm_request" type="button"
+                                class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-300 hover:bg-gray-100">
+                                No, cancel
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <script>
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function markAllAsRead() {
+            alert("All notifications marked as read (demo)");
+        }
+
+        function viewAllNotifications() {
+            alert("Redirecting to full notifications page...");
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (event) {
+            const dropdown = document.getElementById('notificationDropdown');
+            const button = event.target.closest('button');
+
+            if (!button && !dropdown.classList.contains('hidden')) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="../js/chart.js"></script>
+</body>
+
+</html>

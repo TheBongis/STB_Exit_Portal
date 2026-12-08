@@ -1,0 +1,263 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/src/images/logo.png" type="image/x-icon">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/dist/css/output.css">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            lucide.createIcons();
+        });
+    </script>
+</head>
+
+<body class="font-InstrumentSans bg-green-50 h-screen">
+
+    <button data-drawer-target="sidebar_btn" data-drawer-toggle="sidebar_btn" aria-controls="sidebar_btn" type="button"
+        class="inline-flex items-center px-8 py-4 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200">
+        <span class="sr-only">Open sidebar</span>
+        <svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg">
+            <path clip-rule="evenodd" fill-rule="evenodd"
+                d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z">
+            </path>
+        </svg>
+    </button>
+
+
+    <aside id="sidebar_btn"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:!translate-x-0"
+        aria-label="Sidebar">
+        <div class="h-full px-3 py-4 overflow-y-auto sidebar_cover flex flex-col justify-between">
+
+            <!-- TOP SECTION -->
+            <div class="top-nav">
+                <div class="flex flex-col mb-8">
+                    <a href="dashboard.html" class="flex items-center mb-4">
+                        <img src="../images/logo_white.png" class="h-24 sm:h-24" alt="Suntrust Bank Logo" />
+                    </a>
+                </div>
+
+
+                <ul class="space-y-2 font-medium text-sm">
+                    <li>
+                        <a href="dashboard.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-green-800  hover:text-gray-100 group">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition group-hover:text-gray-100">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                            </svg>
+
+                            <span class="ms-3">Dashboard</span>
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="myrequests.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-green-800  hover:text-gray-100 group">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition group-hover:text-gray-100">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                            </svg>
+
+                            <span class="flex-1 ms-3 whitespace-nowrap">Requests</span>
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="notifications.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-green-800  hover:text-gray-100 group">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition group-hover:text-gray-100">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                            </svg>
+
+                            <span class="flex-1 ms-3 whitespace-nowrap">Notifications</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+
+
+            <!-- BOTTOM SECTION -->
+            <div class="space-y-2 font-medium text-sm">
+
+                <ul class="space-y-2 font-medium text-sm">
+                    <li>
+                        <a href="login.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-red-100  group">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition duration-75 group-hover:text-red-900">
+                                <path fill-rule="evenodd"
+                                    d="M7.5 3.75A1.5 1.5 0 0 0 6 5.25v13.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5V15a.75.75 0 0 1 1.5 0v3.75a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V5.25a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3V9A.75.75 0 0 1 15 9V5.25a1.5 1.5 0 0 0-1.5-1.5h-6Zm5.03 4.72a.75.75 0 0 1 0 1.06l-1.72 1.72h10.94a.75.75 0 0 1 0 1.5H10.81l1.72 1.72a.75.75 0 1 1-1.06 1.06l-3-3a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 0Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+
+                            <span class="flex-1 ms-3 whitespace-nowrap">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </aside>
+
+
+    <div class="lg:ml-64 bg-green-50 gap-4 overflow-auto">
+
+        <!-- First Header -->
+        <header class="px-8 py-4 flex items-center justify-between bg-green-50 border-b border-gray-200">
+
+            <!-- Left Side: Date -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                        <path
+                            d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
+                        <path fill-rule="evenodd"
+                            d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
+                            clip-rule="evenodd" />
+                    </svg>
+
+                    <h1 class="text-md font-semibold text-gray-900">
+                        Thursday, 02 April, 2026.
+                    </h1>
+                </div>
+            </div>
+
+
+
+            <!-- Right Side: Controls -->
+            <div class="flex items-center gap-6">
+
+                <!-- Pending Actions -->
+                <a href="myrequests.html" class="cursor-pointer">
+                    <div class="flex items-center gap-2 bg-red-100 text-red-700 border border-red-400 text-xs font-medium px-3 py-1.5 rounded-2xl ">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                        </svg>
+
+                        <label class="font-medium cursor-pointer">3 Pending Actions</label>
+                    </div>
+                </a>
+
+            </div>
+        </header>
+
+
+        <!-- Main Content  -->
+        <div class="flex items-center justify-center h-screen overflow-hidden">
+            <div class="px-8 py-4">
+                <div class="flex flex-col items-center gap-4 mb-6">
+                    <div class="flex flex-col items-center gap-4">
+                        <label class="text-4xl tracking-tight">
+                            <span class="font-normal text-gray-900 font-DMSerifDisplay italic">Welcome, </span>
+                            <span class="font-bold text-gray-900">Enoobong George!</span>
+                        </label>
+
+                        <p class="text-gray-800 font-normal">Which activity do you want to perform today?</p>
+                    </div>
+
+
+                    <div class="flex items-center justify-center p-8">
+
+                        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                            <!-- Create new exit request  -->
+                            <a href="new_exit_request.html" class="">
+                                <div class="card_cover border border-green-500 p-6 shadow-2xl rounded-3xl">
+
+                                    <!-- Icon -->
+                                    <div class="mb-8">
+                                        <div
+                                            class="w-16 h-16 p-4 bg-green-100 border border-green-500 rounded-full flex items-center justify-center shadow-lg">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                fill="currentColor" class="w-8 h-8 text-green-700">
+                                                <path fill-rule="evenodd"
+                                                    d="M5.625 1.5H9a3.75 3.75 0 0 1 3.75 3.75v1.875c0 1.036.84 1.875 1.875 1.875H16.5a3.75 3.75 0 0 1 3.75 3.75v7.875c0 1.035-.84 1.875-1.875 1.875H5.625a1.875 1.875 0 0 1-1.875-1.875V3.375c0-1.036.84-1.875 1.875-1.875ZM12.75 12a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h2.25V18a.75.75 0 0 0 1.5 0v-2.25H15a.75.75 0 0 0 0-1.5h-2.25V12Z"
+                                                    clip-rule="evenodd"></path>
+                                                <path
+                                                    d="M14.25 5.25a5.23 5.23 0 0 0-1.279-3.434 9.768 9.768 0 0 1 6.963 6.963A5.23 5.23 0 0 0 16.5 7.5h-1.875a.375.375 0 0 1-.375-.375V5.25Z">
+                                                </path>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-4 gldass-btn">
+                                        <h2 class="text-green-700 text-xl font-semibold tracking-tight">New Exit Request
+                                        </h2>
+                                        <p class="text-green-700 text-sm leading-relaxed">
+                                            Initiate a new staff offboarding process by entering employee details,
+                                            exit type and start the clearance workflow.
+                                        </p>
+                                    </div>
+                                </div>
+                            </a>
+
+
+                            <!-- All Records  -->
+                            <a href="all_records.html" class="">
+                                <div class="card_cover border border-green-500 p-6 shadow-2xl rounded-3xl">
+
+                                    <!-- Icon -->
+                                    <div class="mb-8">
+                                        <div class="w-16 h-16 p-4 bg-green-100 border border-green-500 rounded-full flex items-center justify-center shadow-lg">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-green-700">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
+                                            </svg>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-4 gldass-btn">
+                                        <h2 class="text-green-700 text-xl font-semibold tracking-tight">View All Records
+                                        </h2>
+                                        <p class="text-green-700 text-sm leading-relaxed">
+                                            Access comprehensive updates on staff exits, clearance completion rates,
+                                            processing times and departmental compliance.
+                                        </p>
+                                    </div>
+                                </div>
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+        <script src="../js/chart.js"></script>
+</body>
+
+</html>

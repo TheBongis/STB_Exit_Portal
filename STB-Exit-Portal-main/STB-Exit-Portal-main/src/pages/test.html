@@ -1,0 +1,595 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/src/images/logo.png" type="image/x-icon">
+    <title>View Staff Details</title>
+    <link rel="stylesheet" href="/dist/css/output.css">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            lucide.createIcons();
+        });
+    </script>
+</head>
+
+<body class="font-InstrumentSans bg-green-50 h-screen">
+
+    <button data-drawer-target="sidebar_btn" data-drawer-toggle="sidebar_btn" aria-controls="sidebar_btn" type="button"
+        class="inline-flex items-center px-8 py-4 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200">
+        <span class="sr-only">Open sidebar</span>
+        <svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg">
+            <path clip-rule="evenodd" fill-rule="evenodd"
+                d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z">
+            </path>
+        </svg>
+    </button>
+
+
+    <aside id="sidebar_btn"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:!translate-x-0"
+        aria-label="Sidebar">
+        <div class="h-full px-3 py-4 overflow-y-auto sidebar_cover flex flex-col justify-between">
+
+            <!-- TOP SECTION -->
+            <div class="top-nav">
+                <div class="flex flex-col mb-8">
+                    <a href="dashboard.html" class="flex items-center mb-4">
+                        <img src="../images/logo_white.png" class="h-24 sm:h-24" alt="Suntrust Bank Logo" />
+                    </a>
+                </div>
+
+
+                <ul class="space-y-2 font-medium text-sm">
+                    <li>
+                        <a href="dashboard.html"
+                            class="text-white text-sm font-semibold rounded-md bg-gradient-to-br from-green-700 to-green-800 flex items-center w-full p-2.5 shadow-md transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                class="w-5 h-5 text-white transition duration-75">
+                                <path
+                                    d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" />
+                                <path
+                                    d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" />
+                            </svg>
+
+                            <span class="ms-3">Dashboard</span>
+                        </a>
+                    </li>
+
+
+
+
+                    <li>
+                        <a href="myrequests.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-green-800  hover:text-gray-100 group">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition group-hover:text-gray-100">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                            </svg>
+
+                            <span class="flex-1 ms-3 whitespace-nowrap">Requests</span>
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="notifications.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-green-800  hover:text-gray-100 group">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition group-hover:text-gray-100">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5" />
+                            </svg>
+
+                            <span class="flex-1 ms-3 whitespace-nowrap">Notifications</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+
+            <!-- BOTTOM SECTION -->
+            <div class="space-y-2 font-medium text-sm">
+
+                <ul class="space-y-2 font-medium text-sm">
+                    <li>
+                        <a href="login.html"
+                            class="flex items-center p-2 text-white rounded-lg hover:bg-red-100  group">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                class="shrink-0 w-5 h-5 text-gray-300 transition duration-75 group-hover:text-red-900">
+                                <path fill-rule="evenodd"
+                                    d="M7.5 3.75A1.5 1.5 0 0 0 6 5.25v13.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5V15a.75.75 0 0 1 1.5 0v3.75a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V5.25a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3V9A.75.75 0 0 1 15 9V5.25a1.5 1.5 0 0 0-1.5-1.5h-6Zm5.03 4.72a.75.75 0 0 1 0 1.06l-1.72 1.72h10.94a.75.75 0 0 1 0 1.5H10.81l1.72 1.72a.75.75 0 1 1-1.06 1.06l-3-3a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 0Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+
+                            <span class="flex-1 ms-3 whitespace-nowrap">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </aside>
+
+
+    <div class="lg:ml-64 bg-green-50 gap-4">
+
+        <!-- Right Side Header Panel -->
+        <header class="px-8 py-4 flex items-center justify-between bg-green-50 border-b border-gray-200">
+
+            <!-- Left Side: Greeting -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                        <path
+                            d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
+                        <path fill-rule="evenodd"
+                            d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
+                            clip-rule="evenodd" />
+                    </svg>
+
+                    <h1 class="text-md font-semibold text-gray-900">
+                        Tuesday, 22 April, 2025.
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Right Side: Controls -->
+            <div class="flex items-center gap-6">
+
+                <!-- Pending Actions -->
+                <a href="myrequests.html" class="cursor-pointer">
+                    <div
+                        class="flex items-center gap-2 bg-red-100 text-red-700 border border-red-400 text-xs font-medium px-3 py-1.5 rounded-2xl ">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                        </svg>
+
+                        <label class="font-medium cursor-pointer">3 Pending Actions</label>
+                    </div>
+                </a>
+
+            </div>
+        </header>
+
+        <div class="max-w-e6xl mx-auto p-6">
+
+            <!-- Header -->
+            <div class="flex items-start justify-between mb-8">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-emerald-600 font-mono font-bold text-2xl">EX-8921</span>
+                        <span class="px-3 py-1 text-xs font-medium bg-amber-100 text-amber-700 rounded-full">In
+                            Progress</span>
+                    </div>
+                    <h1 class="text-3xl font-semibold text-gray-900 mt-2">Adebayo Olumide</h1>
+                    <p class="text-gray-600">Senior Customer Service Officer • SunTrust Bank</p>
+                </div>
+
+                <div class="flex gap-3">
+                    <button class="px-5 py-2.5 text-sm font-medium border border-gray-300 rounded-xl hover:bg-gray-50">
+                        Export PDF
+                    </button>
+                    <button
+                        class="px-5 py-2.5 text-sm font-medium bg-emerald-600 text-white rounded-xl hover:bg-emerald-700">
+                        Add Comment
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Left Column - Main Information -->
+                <div class="lg:col-span-8 space-y-6">
+
+                    <!-- Staff Information -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                        <h2 class="text-lg font-semibold mb-4">Staff Information</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                            <div>
+                                <p class="text-xs text-gray-500">Staff ID</p>
+                                <p class="font-medium">ST-00419</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Email</p>
+                                <p class="font-medium">adebayo.olumide@suntrustng.com</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Department</p>
+                                <p class="font-medium">Customer Service</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Branch</p>
+                                <p class="font-medium">Victoria Island</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Position</p>
+                                <p class="font-medium">Senior Customer Service Officer</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Date of Hire</p>
+                                <p class="font-medium">15 Mar 2023</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exit Details -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                        <h2 class="text-lg font-semibold mb-4">Exit Details</h2>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-xs text-gray-500">Exit Type</p>
+                                <p class="font-medium">Resignation</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Last Working Date</p>
+                                <p class="font-medium">8 May 2026</p>
+                            </div>
+                            <div class="col-span-2">
+                                <p class="text-xs text-gray-500">Exit Reason</p>
+                                <p class="font-medium">Career Growth Opportunity</p>
+                            </div>
+                            <div class="col-span-2">
+                                <p class="text-xs text-gray-500">Additional Information</p>
+                                <p class="text-gray-700">Employee has requested to pursue further studies abroad.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clearance Status -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                        <h2 class="text-lg font-semibold mb-4">Clearance Status</h2>
+
+                        <div class="space-y-4">
+                            <!-- IT Clearance -->
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center font-semibold">
+                                        IT</div>
+                                    <div>
+                                        <p class="font-medium">IT Department</p>
+                                        <p class="text-sm text-gray-500">System Access & Devices</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span
+                                        class="inline-flex px-4 py-1 text-xs font-medium bg-green-100 text-green-700 rounded-full">Cleared</span>
+                                    <p class="text-xs text-gray-500 mt-1">6 Apr 2026 • John Okeke</p>
+                                </div>
+                            </div>
+
+                            <!-- Finance Clearance -->
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center font-semibold">
+                                        FN</div>
+                                    <div>
+                                        <p class="font-medium">Finance Department</p>
+                                        <p class="text-sm text-gray-500">Loans & Final Settlement</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span
+                                        class="inline-flex px-4 py-1 text-xs font-medium bg-amber-100 text-amber-700 rounded-full">Pending</span>
+                                    <p class="text-xs text-gray-500 mt-1">Awaiting Approval</p>
+                                </div>
+                            </div>
+
+                            <!-- Security Clearance -->
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-red-100 text-red-600 rounded-lg flex items-center justify-center font-semibold">
+                                        SC</div>
+                                    <div>
+                                        <p class="font-medium">Security Department</p>
+                                        <p class="text-sm text-gray-500">ID Card & Physical Assets</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span
+                                        class="inline-flex px-4 py-1 text-xs font-medium bg-red-100 text-red-700 rounded-full">Not
+                                        Cleared</span>
+                                    <p class="text-xs text-gray-500 mt-1">ID Card pending return</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="lg:col-span-4 space-y-6">
+
+                    <!-- Overall Status -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                        <h3 class="font-semibold mb-3">Overall Progress</h3>
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full w-3/5 bg-emerald-500 rounded-full"></div>
+                            </div>
+                            <span class="text-sm font-medium">3/5 Cleared</span>
+                        </div>
+                    </div>
+
+                    <!-- Documents -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                        <h3 class="font-semibold mb-4">Documents</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl">
+                                <div>Resignation Letter.pdf</div>
+                                <button class="text-emerald-600 text-xs font-medium">View</button>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl">
+                                <div>Handover Report.docx</div>
+                                <button class="text-emerald-600 text-xs font-medium">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                        <h3 class="font-semibold mb-4">Actions</h3>
+                        <div class="space-y-3">
+                            <button
+                                class="w-full py-3 bg-emerald-600 text-white rounded-xl font-medium hover:bg-emerald-700">
+                                Mark as Fully Cleared
+                            </button>
+                            <button
+                                class="w-full py-3 border border-gray-300 text-gray-700 rounded-xl font-medium hover:bg-gray-50">
+                                Request More Information
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Confirm creating a new Request Modal -->
+        <div id="confirm_request" tabindex="-1"
+            class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full animate-zoomIn">
+            <div class="relative w-full max-w-2xl max-h-full p-4" style="z-index: 70;" tabindex="-1"
+                aria-labelledby="confirm_request">
+                <div class="relative bg-white rounded-lg shadow">
+
+                    <!-- Modal Header  -->
+                    <div
+                        class="flex items-center justify-between p-4 text-white bg-green-700 border-b border-gray-200 rounded-t md:p-5">
+                        <div class="flex flex-col">
+                            <label class="font-semibold text-md">Create new Request</label>
+                            <p class="text-xs">Confirm your request to proceed</p>
+                        </div>
+
+                        <button type="button"
+                            class="absolute top-3 end-2.5 text-white bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
+                            data-modal-hide="confirm_request">
+                            <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 14 14">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                            </svg>
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                    </div>
+
+
+                    <div class="p-4 text-center md:p-5">
+                        <div class="flex items-center justify-center mb-8">
+                            <label class="text-sm font-normal text-gray-800 max-w-md">
+                                Are you sure you want to confirm this request? You will have to contact our customer
+                                support to make any changes later.
+                            </label>
+                        </div>
+
+
+                        <div class="flex items-center justify-center">
+                            <button data-modal-target="confirm_request" data-modal-toggle="confirm_request"
+                                class="text-white text-sm font-semibold rounded-md bg-gradient-to-br from-green-600 to-green-800 flex items-center w-fit py-2.5 px-5 shadow-md">
+                                Submit
+                            </button>
+
+                            <button data-modal-hide="confirm_request" type="button"
+                                class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-300 hover:bg-gray-100">
+                                No, cancel
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <!-- View Details Drawer -->
+        <div id="view_drawer" class="fixed top-0 right-0 h-screen p-4 overflow-y-auto transition-transform ease-in-out duration-300 transform translate-x-full bg-white 
+         sm:w-full md:w-1/2 lg:w-1/3" style="z-index: 70;" tabindex="-1" aria-labelledby="view_drawer">
+
+            <div class="w-full flex items-center justify-center px-2 text-base font-semibold text-gray-500 mb-8">
+                <h4 id="view_drawer" class="w-full inline-flex items-center text-base font-semibold text-gray-800">
+                    Clearance Details
+                </h4>
+
+                <button type="button" data-drawer-hide="view_drawer" aria-controls="view_drawer"
+                    class="text-gray-800 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 flex items-center justify-center">
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 14 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                    </svg>
+                    <span class="sr-only">Close menu</span>
+                </button>
+            </div>
+
+
+            <!-- Account details  -->
+            <div class="mb-4">
+                <h1 class="text-2xl font-semibold text-gray-900">Information Technology</h1>
+            </div>
+
+
+            <div class="mb-2">
+                <h1 class="text-md font-medium text-gray-900">Comments</h1>
+            </div>
+
+
+            <div class="flex flex-col w-full leading-1.5 p-3 bg-gray-100 rounded-xl border border-gray-300 mb-4">
+                <div class="flex items-center justify-between space-x-1.5 rtl:space-x-reverse">
+                    <span class="text-sm font-semibold text-heading">Enoobong George</span>
+                    <span class="text-sm font-medium text-body">17th April 2026, 17:59pm</span>
+                </div>
+                <p class="text-sm py-2.5 text-body">
+                    A town hall different from bala blu, blue blu bulaba. broom broom broom brooooooooom. Bala blu blue
+                    blu bulaba. The farmers will make more money. Your lunch will not be imported, cassava garri ewa and
+                    ehhh ehhhhnn. The farmer will make money, the dinner would be cassava, eba, ewa and everything.
+                </p>
+
+                <div
+                    class="flex items-center justify-center gap-2 mt-1 px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700 border border-red-700 w-fit">
+                    <div class="text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-4 h-4">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                    </div>
+                    <span>Not Cleared</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col">
+
+                <!-- 1st Document -->
+                <div class="flex w-full p-4 items-start justify-between gap-4 border-b border-gray-200">
+                    <div class="flex gap-4">
+                        <div class="w-auto bg-red-700 text-white font-bold text-xs px-4 rounded-xl flex items-center">
+                            PDF
+                        </div>
+                        <div class="rounded-b-xl flex flex-col items-start gap-1">
+                            <div class="font-medium">Resignation Letter.pdf</div>
+                            <div class="font-normal">287KB</div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center gap-2">
+                        <a href="#"
+                            class="border border-blue-600 rounded-md flex items-center px-2 py-1.5 shadow-md gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-5 h-5 text-blue-600">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            </svg>
+                        </a>
+
+                        <a href="#"
+                            class="text-green-500 text-sm font-semibold border border-green-700 rounded-md flex items-center px-2 py-1.5 shadow-md gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-5 h-5 text-green-600">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 9.75v6.75m0 0-3-3m3 3 3-3m-8.25 6a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+
+                <!-- 2nd Document -->
+                <div class="flex w-full p-3 items-start justify-between gap-4 border-b border-gray-200">
+                    <div class="flex gap-4">
+                        <div class="w-auto bg-blue-700 text-white font-bold text-xs px-4 rounded-xl flex items-center">
+                            DOC</div>
+                        <div class="rounded-b-xl flex flex-col items-start gap-1">
+                            <div class="font-medium">Cover Letter.pdf</div>
+                            <div class="font-normal">87KB</div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center gap-2">
+                        <a href="#"
+                            class="border border-blue-600 rounded-md flex items-center px-2 py-1.5 shadow-md gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-5 h-5 text-blue-600">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            </svg>
+                        </a>
+
+                        <a href="#"
+                            class="text-green-500 text-sm font-semibold border border-green-700 rounded-md flex items-center px-2 py-1.5 shadow-md gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-5 h-5 text-green-600">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 9.75v6.75m0 0-3-3m3 3 3-3m-8.25 6a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+        
+
+    </div>
+
+
+
+    <script>
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function markAllAsRead() {
+            alert("All notifications marked as read (demo)");
+        }
+
+        function viewAllNotifications() {
+            alert("Redirecting to full notifications page...");
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (event) {
+            const dropdown = document.getElementById('notificationDropdown');
+            const button = event.target.closest('button');
+
+            if (!button && !dropdown.classList.contains('hidden')) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="../js/chart.js"></script>
+</body>
+
+</html>
